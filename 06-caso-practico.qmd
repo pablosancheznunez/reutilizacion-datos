@@ -93,12 +93,12 @@ if (identical(as.integer(.result), as.integer(esp))) {
 
 ### Ejercicio C.4 {.unnumbered}
 
-El paquete [`datareuseR`](90-chuleta-r.qmd#sec-datareuser) incluye `leer_csv_abierto()`, que detecta la codificación y el separador antes de leer y guarda lo que ha detectado en el atributo `"lectura"`. ¿Qué **codificación** detecta en el fichero de Madrid?
+El paquete [`reutilizaR`](90-chuleta-r.qmd#sec-reutilizar) incluye `leer_csv_abierto()`, que detecta la codificación y el separador antes de leer y guarda lo que ha detectado en el atributo `"lectura"`. ¿Qué **codificación** detecta en el fichero de Madrid?
 
 ```{webr}
 #| exercise: caso_lectura
 #| setup: true
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 ```
 
 ```{webr}
@@ -388,7 +388,7 @@ Responde a todas las preguntas y pulsa **Mostrar respuestas**: verás en verde l
 ## Para practicar fuera del libro
 
 ::: {.callout-tip appearance="simple"}
-En tu ordenador tienes las funciones de este tema en el paquete [`datareuseR`](90-chuleta-r.qmd#sec-datareuser): `leer_csv_abierto()`, `informe_calidad()` y el conjunto `bibliotecas_madrid`.
+En tu ordenador tienes las funciones de este tema en el paquete [`reutilizaR`](90-chuleta-r.qmd#sec-reutilizar): `leer_csv_abierto()`, `informe_calidad()` y el conjunto `bibliotecas_madrid`.
 :::
 
 Repite el caso con el conjunto de bibliotecas de otro portal (tu comunidad autónoma o tu ayuntamiento) y redacta el resultado con la plantilla de informe. Compara: ¿qué portal publica mejor sus datos, y por qué?

@@ -20,6 +20,6 @@ Copia fechada (24 de noviembre de 2026) del directorio de bibliotecas
 públicas municipales publicado por el Ayuntamiento de Madrid. El fichero
 original, en Latin-1 y separado por punto y coma, está en
 `system.file("extdata", "bibliotecas_madrid_2026-11-24.csv",
-package = "datareuseR")`.
+package = "reutilizaR")`.
 }
 \keyword{datasets}

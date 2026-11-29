@@ -765,7 +765,7 @@ viewof fichero = {
   d.innerHTML = `<p>Separador: <strong>${nomSep}</strong> · ${cab.length} columnas · ${datos.length} filas.</p>` +
     (problemas.length ? `<table class="table table-sm"><thead><tr><th scope="col">Dimensión</th><th scope="col">Problema</th></tr></thead><tbody>${problemas.map(([a, b]) => `<tr><td>${a}</td><td>${b.replace(/</g, "&lt;")}</td></tr>`).join("")}</tbody></table>`
       : `<p class="lab-bien" style="font-weight:600">No se han detectado problemas con estas comprobaciones.</p>`) +
-    `<p class="small">Son comprobaciones automáticas básicas: no sustituyen a revisar el significado de los datos. En R, el capítulo usa <code>datareuseR</code> para hacer lo mismo de forma reproducible.</p>`;
+    `<p class="small">Son comprobaciones automáticas básicas: no sustituyen a revisar el significado de los datos. En R, el capítulo usa <code>reutilizaR</code> para hacer lo mismo de forma reproducible.</p>`;
   return d;
 }
 ```
@@ -827,7 +827,7 @@ Cada columna con nombre, descripción, tipo, unidad, valores permitidos o rango,
 
 ::: {.callout-important appearance="simple" icon="false"}
 ## Reto del Tema 3 · Limpieza documentada de un conjunto real
-Elige en un portal de datos abiertos un CSV **de al menos 100 filas y 6 columnas** que no se use en este libro. Trabaja en tu ordenador con el [paquete `datareuseR`](90-chuleta-r.qmd#sec-datareuser):
+Elige en un portal de datos abiertos un CSV **de al menos 100 filas y 6 columnas** que no se use en este libro. Trabaja en tu ordenador con el [paquete `reutilizaR`](90-chuleta-r.qmd#sec-reutilizar):
 
 1. Léelo con `leer_csv_abierto()` y documenta la codificación y el separador detectados.
 2. Mide su calidad con `informe_calidad()` antes de tocarlo.
@@ -841,7 +841,7 @@ Elige en un portal de datos abiertos un CSV **de al menos 100 filas y 6 columnas
 Espacio de trabajo, con el CSV de práctica para probar el código antes de usarlo con tus datos (no se corrige automáticamente):
 
 ```{webr}
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 datos <- leer_csv_abierto("datos/prestamos_bibliotecas_practica.csv", colClasses = "character")
 attr(datos, "lectura")
 informe_calidad(datos)
@@ -891,7 +891,7 @@ Responde a todas las preguntas y pulsa **Mostrar respuestas**: verás en verde l
 ## Para practicar fuera del libro
 
 ::: {.callout-tip appearance="simple"}
-En tu ordenador tienes las funciones de este tema en el paquete [`datareuseR`](90-chuleta-r.qmd#sec-datareuser): `informe_calidad()`, `completitud()` y `clave_agrupacion()`.
+En tu ordenador tienes las funciones de este tema en el paquete [`reutilizaR`](90-chuleta-r.qmd#sec-reutilizar): `informe_calidad()`, `completitud()` y `clave_agrupacion()`.
 :::
 
 ## Recursos complementarios

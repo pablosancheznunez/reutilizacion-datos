@@ -1,5 +1,5 @@
 test_that("leer_csv_abierto detecta Latin-1 y punto y coma", {
-  f <- system.file("extdata", "bibliotecas_madrid_2026-11-24.csv", package = "datareuseR")
+  f <- system.file("extdata", "bibliotecas_madrid_2026-11-24.csv", package = "reutilizaR")
   bib <- leer_csv_abierto(f)
   expect_equal(attr(bib, "lectura"), list(encoding = "latin1", sep = ";"))
   expect_equal(nrow(bib), 52)
@@ -7,7 +7,7 @@ test_that("leer_csv_abierto detecta Latin-1 y punto y coma", {
 })
 
 test_that("leer_csv_abierto detecta UTF-8 y coma", {
-  f <- system.file("extdata", "prestamos_bibliotecas_practica.csv", package = "datareuseR")
+  f <- system.file("extdata", "prestamos_bibliotecas_practica.csv", package = "reutilizaR")
   p <- leer_csv_abierto(f, colClasses = "character")
   expect_equal(attr(p, "lectura"), list(encoding = "UTF-8", sep = ","))
   expect_equal(nrow(p), nrow(prestamos_practica))
@@ -76,7 +76,7 @@ test_that("normalizar_formato unifica URI y MIME", {
 })
 
 test_that("la copia de datos.gob.es se lee y se tabula", {
-  f <- system.file("extdata", "datosgob_bibliotecas.json", package = "datareuseR")
+  f <- system.file("extdata", "datosgob_bibliotecas.json", package = "reutilizaR")
   items <- jsonlite::fromJSON(f, simplifyVector = FALSE)$result$items
   expect_length(items, 50)
   t <- tabla_datosgob(items)

@@ -8,7 +8,7 @@
 Un `data.frame` con 6 columnas de texto: `id`, `biblioteca`,
   `municipio`, `fecha`, `prestamos` y `usuarios_activos`. El fichero
   original está en `system.file("extdata", "prestamos_bibliotecas_practica.csv",
-  package = "datareuseR")`.
+  package = "reutilizaR")`.
 }
 \source{
 Elaboración propia para el libro *Reutilización de datos abiertos y

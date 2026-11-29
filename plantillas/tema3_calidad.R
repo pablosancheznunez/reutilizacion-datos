@@ -276,7 +276,7 @@ suma_descarga ______ suma_publicada
 # ----------------------------------------------------------------------
 # Reto del Tema 3 · Limpieza documentada de un conjunto real
 # ----------------------------------------------------------------------
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 datos <- leer_csv_abierto("datos/prestamos_bibliotecas_practica.csv", colClasses = "character")
 attr(datos, "lectura")
 informe_calidad(datos)

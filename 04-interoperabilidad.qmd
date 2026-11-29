@@ -798,7 +798,7 @@ Responde a todas las preguntas y pulsa **Mostrar respuestas**: verás en verde l
 ## Para practicar fuera del libro
 
 ::: {.callout-tip appearance="simple"}
-En tu ordenador tienes las funciones de este tema en el paquete [`datareuseR`](90-chuleta-r.qmd#sec-datareuser): `normalizar_formato()` y `tabla_datosgob()`.
+En tu ordenador tienes las funciones de este tema en el paquete [`reutilizaR`](90-chuleta-r.qmd#sec-reutilizar): `normalizar_formato()` y `tabla_datosgob()`.
 :::
 
 - Copia en el [JSON-LD Playground](https://json-ld.org/playground/) el JSON-LD de todas las bibliotecas (`lapply(split(bibliotecas, seq_len(nrow(bibliotecas))), a_jsonld)`) y comprueba que es válido.

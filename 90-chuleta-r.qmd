@@ -52,16 +52,18 @@ df <- read.csv("datos/prestamos_bibliotecas_practica.csv")
 head(df)
 ```
 
-## El paquete datareuseR {#sec-datareuser}
+## El paquete reutilizaR {#sec-reutilizar}
 
-`datareuseR` reúne los datos y las funciones auxiliares del libro para que repitas las prácticas en tu ordenador, con RStudio o Positron, y las apliques a tus propios datos. Dentro del libro se carga con `source("datos/datareuseR.R")`; en tu ordenador, instálalo una vez y cárgalo con `library()`:
+`reutilizaR` reúne los datos y las funciones auxiliares del libro para que repitas las prácticas en tu ordenador, con RStudio o Positron, y las apliques a tus propios datos. Dentro del libro se carga con `source("datos/reutilizaR.R")`; en tu ordenador, instálalo una vez y cárgalo con `library()`:
 
 ```r
 install.packages("remotes")
-remotes::install_github("pablosancheznunez/reutilizacion-datos", subdir = "datareuseR")
-library(datareuseR)
-vignette("datareuseR")   # guía rápida
+remotes::install_github("pablosancheznunez/reutilizacion-datos", subdir = "reutilizaR")
+library(reutilizaR)
+vignette("reutilizaR")   # guía rápida
 ```
+
+Hasta noviembre de 2026 el paquete se llamaba `datareuseR`. Si lo instalaste con ese nombre, desinstálalo con `remove.packages("datareuseR")` e instala `reutilizaR` como se indica arriba: las funciones y los datos son los mismos.
 
 | Para… | Función | Tema |
 |---|---|---|
@@ -83,7 +85,7 @@ Datos incluidos: `prestamos_practica` (el CSV de práctica, sin limpiar), `bibli
 Prueba el paquete aquí:
 
 ```{webr}
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 datos <- leer_csv_abierto("datos/prestamos_bibliotecas_practica.csv", colClasses = "character")
 informe_calidad(datos)
 ```

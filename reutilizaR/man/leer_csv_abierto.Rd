@@ -29,7 +29,7 @@ quede documentado.
 }
 \examples{
 f <- system.file("extdata", "bibliotecas_madrid_2026-11-24.csv",
-                 package = "datareuseR")
+                 package = "reutilizaR")
 bib <- leer_csv_abierto(f)
 attr(bib, "lectura")
 dim(bib)

@@ -231,7 +231,7 @@ Tabla de datos en R: cada columna es un vector del mismo tamaño. → [Primeros 
 Herramienta libre para limpiar y transformar datos, con agrupación (*clustering*) de valores similares. → [Tema 3](03-calidad.qmd)
 
 ### Paquete de R {#gl-paquete}
-Conjunto de funciones, datos y documentación de R que se instala y se carga con `library()`. El paquete `datareuseR` reúne las funciones y los datos de este libro. → [Apéndice A](90-chuleta-r.qmd#sec-datareuser)
+Conjunto de funciones, datos y documentación de R que se instala y se carga con `library()`. El paquete `reutilizaR` reúne las funciones y los datos de este libro. → [Apéndice A](90-chuleta-r.qmd#sec-reutilizar)
 
 ### Service worker {#gl-service-worker}
 Programa que el navegador ejecuta en segundo plano para una web. En este libro guarda las páginas y el motor de R para que funcionen sin conexión después de la primera visita. → [Presentación](index.qmd)

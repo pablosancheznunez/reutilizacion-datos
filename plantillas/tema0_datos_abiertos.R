@@ -156,7 +156,7 @@ respuesta
 # ----------------------------------------------------------------------
 # Reto del Tema 0 · Auditoría de apertura
 # ----------------------------------------------------------------------
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 auditoria <- data.frame(
   conjunto         = c("", "", ""),
   url              = c("", "", ""),
