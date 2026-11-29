@@ -62,7 +62,7 @@ try:
                 estado = "OK " if any(f.startswith("Correct") for f in fb) else "MAL"
                 if estado == "MAL": fallos += 1
                 print(f"  {estado} [{ej}] {' / '.join(fb)[:200] or texto[-300:].replace(chr(10),' | ')}")
-            pg.screenshot(path=f"/home/claude/tools/cap_{html}.png", full_page=True)
+            pg.screenshot(path=os.path.join(CAPTURAS, f"cap_{html}.png"), full_page=True)
             pg.close()
         b.close()
 finally:
