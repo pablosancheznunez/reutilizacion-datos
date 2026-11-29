@@ -182,7 +182,7 @@ o[["______"]]
 # ----------------------------------------------------------------------
 # Reto del Tema 5 · Propuesta de un servicio infomediario
 # ----------------------------------------------------------------------
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 fuentes <- c("CC BY 4.0", "ODbL 1.0")   # las licencias de tus fuentes
 obligaciones(fuentes)
 escenarios <- data.frame(

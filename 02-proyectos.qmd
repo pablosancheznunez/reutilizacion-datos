@@ -404,11 +404,11 @@ length(items)
 str(items[[1]][c("title", "publisher")], max.level = 2)
 ```
 
-Cada elemento describe un conjunto con el vocabulario **DCAT** que verás en el Tema 4: título (en varios idiomas), publicador y distribuciones, cada una con su formato. Para no repetir este trabajo en cada consulta, el paquete [`datareuseR`](90-chuleta-r.qmd#sec-datareuser) reúne unas funciones auxiliares. Aquí las cargamos con `source()`:
+Cada elemento describe un conjunto con el vocabulario **DCAT** que verás en el Tema 4: título (en varios idiomas), publicador y distribuciones, cada una con su formato. Para no repetir este trabajo en cada consulta, el paquete [`reutilizaR`](90-chuleta-r.qmd#sec-reutilizar) reúne unas funciones auxiliares. Aquí las cargamos con `source()`:
 
 ```{webr}
 #| autorun: true
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 tabla <- tabla_datosgob(items)
 head(tabla[, c("titulo", "formatos")], 8)
 sort(table(unlist(lapply(items, formatos_de))), decreasing = TRUE)
@@ -423,7 +423,7 @@ Los formatos no vienen escritos igual: unos publicadores usan el vocabulario de 
 ```{webr}
 #| exercise: t2_api
 #| setup: true
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 items <- consultar_datosgob("bibliotecas", n = 50)
 ```
 
@@ -530,7 +530,7 @@ Elige una palabra relacionada con tu interés profesional que **no sea «bibliot
 Espacio de trabajo (no se corrige automáticamente; necesita conexión):
 
 ```{webr}
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 palabra <- "archivos"   # cámbiala por tu tema
 items <- consultar_datosgob(palabra, n = 50, copia = FALSE)
 tabla <- tabla_datosgob(items)
@@ -568,7 +568,7 @@ Responde a todas las preguntas y pulsa **Mostrar respuestas**: verás en verde l
 ## Para practicar fuera del libro
 
 ::: {.callout-tip appearance="simple"}
-En tu ordenador tienes las funciones de este tema en el paquete [`datareuseR`](90-chuleta-r.qmd#sec-datareuser): `consultar_datosgob()`, `tabla_datosgob()` y `evaluar_fair()`.
+En tu ordenador tienes las funciones de este tema en el paquete [`reutilizaR`](90-chuleta-r.qmd#sec-reutilizar): `consultar_datosgob()`, `tabla_datosgob()` y `evaluar_fair()`.
 :::
 
 Elige un caso español y uno internacional de las fuentes anteriores y descríbelos con las cuatro dimensiones. Añádelos como filas nuevas a `casos` con `rbind()` y repite las tablas.

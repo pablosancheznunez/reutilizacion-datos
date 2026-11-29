@@ -573,7 +573,7 @@ Busca una información del sector público que te interese profesionalmente y qu
 Espacio de trabajo (no se corrige automáticamente):
 
 ```{webr}
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 presentacion <- as.Date("2026-02-02")   # cámbiala por la fecha en que presentarías la solicitud
 festivos <- as.Date(c())                # añade los festivos del periodo, p. ej. "2026-04-02"
 ordinario <- sumar_habiles(presentacion, 20, festivos)
@@ -611,7 +611,7 @@ Responde a todas las preguntas y pulsa **Mostrar respuestas**: verás en verde l
 ## Para practicar fuera del libro
 
 ::: {.callout-tip appearance="simple"}
-En tu ordenador tienes las funciones de este tema en el paquete [`datareuseR`](90-chuleta-r.qmd#sec-datareuser): `sumar_habiles()`, que además descuenta festivos.
+En tu ordenador tienes las funciones de este tema en el paquete [`reutilizaR`](90-chuleta-r.qmd#sec-reutilizar): `sumar_habiles()`, que además descuenta festivos.
 :::
 
 Redacta una solicitud de acceso a un dato bibliotecario que no esté publicado y busca en el [Consejo de Transparencia y Buen Gobierno](https://www.consejodetransparencia.es) una resolución sobre un caso parecido. Calcula con el código de este capítulo hasta cuándo tendrías para reclamar si la solicitud se desestima por silencio.

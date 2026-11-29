@@ -1,11 +1,14 @@
 """Abre cada capítulo en Chrome headless, espera a webR, revisa las celdas autorun
 y resuelve cada ejercicio con su solución, leyendo la retroalimentación."""
-import os, re, sys, subprocess, time, pathlib
+import os, re, sys, subprocess, tempfile, time, pathlib
 from playwright.sync_api import sync_playwright
 
 LIBRO = pathlib.Path(sys.argv[1])
 espera = int(sys.argv[2])
 paginas = sys.argv[3:]
+
+# Capturas de pantalla para depurar: en CAPTURAS_DIR si existe, si no en el directorio temporal.
+CAPTURAS = os.environ.get("CAPTURAS_DIR") or tempfile.gettempdir()
 
 def soluciones(qmd):
     txt = (LIBRO / qmd).read_text()
@@ -62,7 +65,7 @@ try:
                 estado = "OK " if any(f.startswith("Correct") for f in fb) else "MAL"
                 if estado == "MAL": fallos += 1
                 print(f"  {estado} [{ej}] {' / '.join(fb)[:200] or texto[-300:].replace(chr(10),' | ')}")
-            pg.screenshot(path=f"/home/claude/tools/cap_{html}.png", full_page=True)
+            pg.screenshot(path=os.path.join(CAPTURAS, f"cap_{html}.png"), full_page=True)
             pg.close()
         b.close()
 finally:

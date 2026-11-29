@@ -54,10 +54,10 @@ jobs:
       - uses: r-lib/actions/setup-pandoc@v2
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          working-directory: datareuseR
+          working-directory: reutilizaR
           extra-packages: any::rcmdcheck
-      - name: Comprobar datareuseR con la consulta en directo
+      - name: Comprobar reutilizaR con la consulta en directo
         uses: r-lib/actions/check-r-package@v2
         with:
-          working-directory: datareuseR
+          working-directory: reutilizaR
           args: 'c("--no-manual", "--as-cran")'

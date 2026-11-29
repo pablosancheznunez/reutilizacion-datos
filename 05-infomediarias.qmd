@@ -559,7 +559,7 @@ Diseña un servicio de valor añadido para bibliotecas, archivos o su público q
 Espacio de trabajo (no se corrige automáticamente):
 
 ```{webr}
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 fuentes <- c("CC BY 4.0", "ODbL 1.0")   # las licencias de tus fuentes
 obligaciones(fuentes)
 escenarios <- data.frame(
@@ -600,7 +600,7 @@ Responde a todas las preguntas y pulsa **Mostrar respuestas**: verás en verde l
 ## Para practicar fuera del libro
 
 ::: {.callout-tip appearance="simple"}
-En tu ordenador tienes las funciones de este tema en el paquete [`datareuseR`](90-chuleta-r.qmd#sec-datareuser): `punto_equilibrio()` y `obligaciones()`.
+En tu ordenador tienes las funciones de este tema en el paquete [`reutilizaR`](90-chuleta-r.qmd#sec-reutilizar): `punto_equilibrio()` y `obligaciones()`.
 :::
 
 En grupo, idead un servicio que combine al menos dos conjuntos de datos abiertos. Describidlo con los seis componentes del marco 6-V, calculad su punto de equilibrio con la función `ingresos_mensuales()` y comprobad las obligaciones de licencia con `obligaciones()`. Presentadlo en 5 minutos.

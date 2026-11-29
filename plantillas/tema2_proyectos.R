@@ -170,7 +170,7 @@ items <- respuesta$result$items
 length(items)
 str(items[[1]][c("title", "publisher")], max.level = 2)
 
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 tabla <- tabla_datosgob(items)
 head(tabla[, c("titulo", "formatos")], 8)
 sort(table(unlist(lapply(items, formatos_de))), decreasing = TRUE)
@@ -180,7 +180,7 @@ sort(table(unlist(lapply(items, formatos_de))), decreasing = TRUE)
 # Ejercicio 2.6
 # ----------------------------------------------------------------------
 # (preparación del ejercicio)
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 items <- consultar_datosgob("bibliotecas", n = 50)
 
 # EJERCICIO: completa los huecos ______
@@ -191,7 +191,7 @@ sum(tiene_csv)
 # ----------------------------------------------------------------------
 # Reto del Tema 2 · Radiografía de un tema en el catálogo nacional
 # ----------------------------------------------------------------------
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 palabra <- "archivos"   # cámbiala por tu tema
 items <- consultar_datosgob(palabra, n = 50, copia = FALSE)
 tabla <- tabla_datosgob(items)

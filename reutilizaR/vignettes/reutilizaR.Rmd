@@ -1,8 +1,8 @@
 ---
-title: "Guía rápida de datareuseR"
+title: "Guía rápida de reutilizaR"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Guía rápida de datareuseR}
+  %\VignetteIndexEntry{Guía rápida de reutilizaR}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -11,13 +11,13 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 ```
 
-`datareuseR` reúne los datos y las funciones del libro abierto
+`reutilizaR` reúne los datos y las funciones del libro abierto
 [*Reutilización de datos abiertos y documentos*](https://pablosancheznunez.com/reutilizacion-datos/)
 para que puedas repetir las prácticas en tu ordenador, con RStudio o Positron,
 y aplicarlas a tus propios datos.
 
 ```{r}
-library(datareuseR)
+library(reutilizaR)
 ```
 
 ## Leer un fichero de un portal
@@ -26,7 +26,7 @@ El directorio de bibliotecas del Ayuntamiento de Madrid está en Latin-1 y
 separado por punto y coma. `leer_csv_abierto()` lo detecta y lo deja anotado.
 
 ```{r}
-f <- system.file("extdata", "bibliotecas_madrid_2026-11-24.csv", package = "datareuseR")
+f <- system.file("extdata", "bibliotecas_madrid_2026-11-24.csv", package = "reutilizaR")
 bib <- leer_csv_abierto(f)
 attr(bib, "lectura")
 dim(bib)

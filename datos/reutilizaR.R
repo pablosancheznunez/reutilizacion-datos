@@ -1,6 +1,6 @@
-# datareuseR para webR: generado por herramientas/datareuser_webr.py.
-# No editar: el código fuente está en datareuseR/R/.
-# En tu ordenador, instala el paquete y usa library(datareuseR).
+# reutilizaR para webR: generado por herramientas/reutilizar_webr.py.
+# No editar: el código fuente está en reutilizaR/R/.
+# En tu ordenador, instala el paquete y usa library(reutilizaR).
 
 # ---- apertura.R ----
 estrellas <- function(licencia_abierta, estructurado, no_propietario,

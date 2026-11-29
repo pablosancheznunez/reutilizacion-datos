@@ -32,7 +32,7 @@ consultar_datosgob <- function(titulo = "bibliotecas", n = 50, copia = TRUE) {
       stop("No se ha podido consultar datos.gob.es.", call. = FALSE)
     }
     message("Sin conexi\u00f3n con datos.gob.es: se usa la copia del 24/11/2026.")
-    f <- system.file("extdata", "datosgob_bibliotecas.json", package = "datareuseR")
+    f <- system.file("extdata", "datosgob_bibliotecas.json", package = "reutilizaR")
     respuesta <- jsonlite::fromJSON(f, simplifyVector = FALSE)
     origen <- "copia"
   }

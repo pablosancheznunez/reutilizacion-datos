@@ -9,7 +9,8 @@
 node_modules/
 package*.json
 
-/datareuseR.Rcheck/
-/datareuseR_*.tar.gz
+/reutilizaR.Rcheck/
+/reutilizaR_*.tar.gz
 /informe_fuentes.md
 /_diapositivas/
+__pycache__/

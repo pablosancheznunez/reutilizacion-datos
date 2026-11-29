@@ -10,7 +10,7 @@
 #' @format Un `data.frame` con 6 columnas de texto: `id`, `biblioteca`,
 #'   `municipio`, `fecha`, `prestamos` y `usuarios_activos`. El fichero
 #'   original está en `system.file("extdata", "prestamos_bibliotecas_practica.csv",
-#'   package = "datareuseR")`.
+#'   package = "reutilizaR")`.
 #' @source Elaboración propia para el libro *Reutilización de datos abiertos y
 #'   documentos*.
 "prestamos_practica"
@@ -21,7 +21,7 @@
 #' públicas municipales publicado por el Ayuntamiento de Madrid. El fichero
 #' original, en Latin-1 y separado por punto y coma, está en
 #' `system.file("extdata", "bibliotecas_madrid_2026-11-24.csv",
-#' package = "datareuseR")`.
+#' package = "reutilizaR")`.
 #'
 #' @format Un `data.frame` con 52 filas (una por biblioteca) y 32 columnas,
 #'   entre ellas `NOMBRE`, `HORARIO`, `DISTRITO`, `LATITUD` y `LONGITUD`.

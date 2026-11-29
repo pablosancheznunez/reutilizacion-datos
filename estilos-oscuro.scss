@@ -14,6 +14,9 @@ table { font-size: .92rem; }
 
 blockquote, .blockquote { color: #d0d6dd; border-left-color: $primary; }
 
+/* Las citas enlazadas se distinguen sin depender del color (WCAG 1.4.1) */
+a[role="doc-biblioref"] { text-decoration: underline; text-underline-offset: 2px; }
+
 /* Contraste AA para pies de figura y textos atenuados sobre fondo oscuro */
 .figure-caption, figcaption, .quarto-figure figcaption, .text-muted, .figure .caption, table caption, caption { color: #c3cad2 !important; }
 

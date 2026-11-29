@@ -129,10 +129,18 @@ return {
       if entrada:match("92%-glosario%.qmd$") or entrada:match("index%.qmd$") then return nil end
       cargar()
       if #terminos == 0 then return nil end
+      -- Recorrido de arriba abajo para poder saltar subárboles enteros: los títulos y el
+      -- contenido de las pestañas (.panel-tabset) se quedan sin enlaces, porque Quarto
+      -- convierte cada título en un enlace y un enlace dentro de otro es HTML no válido.
+      local function es_pestanas(d)
+        return d.classes:includes("panel-tabset") or d.attributes["__quarto_custom_type"] == "Tabset"
+      end
       doc.blocks = doc.blocks:walk({
-        Para = function(p) p.content = procesar(p.content) return p end,
-        Plain = function(p) p.content = procesar(p.content) return p end,
-        Header = function(h) return h end,
+        traverse = "topdown",
+        Div = function(d) if es_pestanas(d) then return d, false end end,
+        Header = function(h) return h, false end,
+        Para = function(p) p.content = procesar(p.content) return p, false end,
+        Plain = function(p) p.content = procesar(p.content) return p, false end,
       })
       quarto.doc.include_text("after-body", SCRIPT)
       return doc

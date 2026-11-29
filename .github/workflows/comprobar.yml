@@ -1,6 +1,6 @@
 # Genera el libro y comprueba que todo funciona en un navegador real:
 # ejercicios de webR, preguntas de autoevaluación y accesibilidad (WCAG 2.1 AA).
-# También comprueba el paquete de R datareuseR.
+# También comprueba el paquete de R reutilizaR.
 name: Comprobar el libro
 
 on:
@@ -36,7 +36,7 @@ jobs:
           python herramientas/extraer_r.py .
           python herramientas/figuras.py .
           python herramientas/moodle.py .
-          python herramientas/datareuser_webr.py
+          python herramientas/reutilizar_webr.py
           git diff --stat
 
       - name: Renderizar el libro
@@ -87,9 +87,9 @@ jobs:
       - uses: r-lib/actions/setup-pandoc@v2
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          working-directory: datareuseR
+          working-directory: reutilizaR
           extra-packages: any::rcmdcheck
       - uses: r-lib/actions/check-r-package@v2
         with:
-          working-directory: datareuseR
+          working-directory: reutilizaR
           args: 'c("--no-manual", "--as-cran")'

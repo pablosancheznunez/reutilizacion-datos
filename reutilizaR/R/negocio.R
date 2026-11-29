@@ -51,12 +51,12 @@ comprobar_conversion <- function(conversion) {
 #' @examples
 #' obligaciones(c("CC BY 4.0", "ODbL 1.0"))
 obligaciones <- function(fuentes) {
-  desconocidas <- setdiff(fuentes, datareuseR::licencias$licencia)
+  desconocidas <- setdiff(fuentes, reutilizaR::licencias$licencia)
   if (length(desconocidas)) {
     stop("Licencia no incluida en la tabla: ",
          paste(desconocidas, collapse = ", "), call. = FALSE)
   }
-  l <- datareuseR::licencias[datareuseR::licencias$licencia %in% fuentes, ]
+  l <- reutilizaR::licencias[reutilizaR::licencias$licencia %in% fuentes, ]
   c(atribucion      = any(l$atribucion),
     compartir_igual = any(l$compartir_igual),
     uso_comercial   = all(l$uso_comercial))

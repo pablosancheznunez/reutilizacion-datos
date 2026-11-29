@@ -42,7 +42,7 @@ nrow(bib)
 # Ejercicio C.4
 # ----------------------------------------------------------------------
 # (preparación del ejercicio)
-source("datos/datareuseR.R")
+source("datos/reutilizaR.R")
 
 # EJERCICIO: completa los huecos ______
 bib2 <- leer_csv_abierto("datos/bibliotecas_madrid_2026-11-24.csv")
