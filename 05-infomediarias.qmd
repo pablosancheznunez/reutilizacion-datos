@@ -1,5 +1,7 @@
 # Tema 5. Empresas infomediarias y oportunidades de negocio {#sec-tema5}
 
+{{< include ./_extensions/r-wasm/live/_knitr.qmd >}}
+
 ::: {.callout-note appearance="default"}
 ## Objetivos
 - Analizar el ecosistema económico de la reutilización de datos.

@@ -1,5 +1,7 @@
 # Tema 3. Gestión documental y *open data* {#sec-tema3}
 
+{{< include ./_extensions/r-wasm/live/_knitr.qmd >}}
+
 ::: {.callout-note appearance="default"}
 ## Objetivos
 - Comprender el papel de la gestión documental en la publicación de datos abiertos.

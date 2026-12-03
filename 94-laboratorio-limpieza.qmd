@@ -1,5 +1,7 @@
 # Laboratorio de limpieza de datos {#sec-lab-limpieza}
 
+{{< include ./_extensions/r-wasm/live/_knitr.qmd >}}
+
 Antes de reutilizar un conjunto de datos hay que **limpiarlo**: espacios sobrantes, mayúsculas inconsistentes, fechas en cinco formatos, números con separador de miles, valores imposibles y duplicados. Este laboratorio usa un CSV pequeño y deliberadamente sucio de préstamos en bibliotecas municipales (datos ficticios).
 
 ## Los problemas del fichero

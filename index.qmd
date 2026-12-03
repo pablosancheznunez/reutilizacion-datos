@@ -1,5 +1,7 @@
 # Presentación {#sec-presentacion .unnumbered}
 
+{{< include ./_extensions/r-wasm/live/_knitr.qmd >}}
+
 Este libro acompaña a la asignatura **Reutilización de datos abiertos y documentos** (código 17300) del Máster Universitario en Bibliotecas, Archivos y Continuidad Digital *Online* de la Universidad Carlos III de Madrid: optativa de 3 ECTS, primer curso, segundo cuatrimestre.
 
 Cada capítulo corresponde a un tema de la asignatura y combina tres cosas:

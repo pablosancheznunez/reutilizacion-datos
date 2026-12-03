@@ -14,3 +14,4 @@ package*.json
 /informe_fuentes.md
 /_diapositivas/
 __pycache__/
+prestamos_limpio.csv

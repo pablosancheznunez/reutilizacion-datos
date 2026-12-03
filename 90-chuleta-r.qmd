@@ -1,5 +1,7 @@
 # Chuleta de R {#sec-chuleta}
 
+{{< include ./_extensions/r-wasm/live/_knitr.qmd >}}
+
 Todas las funciones que usa el libro, en una página.
 
 | Para… | Función | Ejemplo |

@@ -1,5 +1,7 @@
 # Primeros pasos con R en el navegador {#sec-primeros-pasos}
 
+{{< include ./_extensions/r-wasm/live/_knitr.qmd >}}
+
 No hace falta saber programar para seguir este libro. Este capítulo enseña lo mínimo para entender y modificar el código de los tutoriales: unos 30 minutos.
 
 ::: {.callout-note appearance="simple" icon="false"}

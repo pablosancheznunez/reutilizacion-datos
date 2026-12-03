@@ -1,5 +1,7 @@
 # Caso práctico: las bibliotecas públicas municipales de Madrid {#sec-caso}
 
+{{< include ./_extensions/r-wasm/live/_knitr.qmd >}}
+
 *Recorrido completo por los seis temas con un conjunto de datos real*
 
 ::: {.callout-note appearance="default"}
