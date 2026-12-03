@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Tema 5. Empresas infomediarias y oportunidades de negocio {#sec-tema5}
 
 ::: {.callout-note appearance="default"}
@@ -160,6 +156,30 @@ enriquecido <- merge(por_muni, poblacion)
 enriquecido
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+b <- read.csv("datos/prestamos_bibliotecas_practica.csv", colClasses = "character")
+b <- b[!duplicated(b), ]
+clave <- chartr("áéíóúüñ", "aeiouun", tolower(trimws(b$municipio)))
+b$municipio <- unname(c(getafe = "Getafe", leganes = "Leganés", alcorcon = "Alcorcón",
+                        mostoles = "Móstoles", fuenlabrada = "Fuenlabrada")[clave])
+b$prestamos <- as.numeric(ifelse(b$prestamos %in% c("", "n/d"), NA, b$prestamos))
+b$prestamos[which(b$prestamos < 0)] <- NA
+limpio <- b
+
+poblacion <- data.frame(
+  municipio = c("Getafe", "Leganés", "Alcorcón", "Móstoles", "Fuenlabrada"),
+  habitantes = c(185000, 190000, 170000, 210000, 190000)   # ficticias
+)
+
+por_muni <- aggregate(prestamos ~ municipio, data = limpio, FUN = sum)
+enriquecido <- merge(por_muni, poblacion)
+enriquecido
+```
+:::
+
 ### Ejercicio 5.1 {.unnumbered}
 
 Añade a `enriquecido` la columna `por_mil` (préstamos por cada 1.000 habitantes, redondeada a un decimal) y devuelve la tabla ordenada de mayor a menor.
@@ -235,6 +255,23 @@ ingresos <- ingresos_mensuales(usuarios, conversion, precio)
 c(ingresos = ingresos, costes = costes_fijos, resultado = ingresos - costes_fijos)
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+ingresos_mensuales <- function(usuarios, conversion, precio) {
+  usuarios * conversion * precio
+}
+usuarios   <- 5000    # bibliotecas y profesionales que usan la versión gratuita
+conversion <- 0.04    # 4 % pasa a la versión de pago
+precio     <- 9       # euros al mes
+costes_fijos <- 2700  # euros al mes (servidores, mantenimiento, actualización de datos)
+
+ingresos <- ingresos_mensuales(usuarios, conversion, precio)
+c(ingresos = ingresos, costes = costes_fijos, resultado = ingresos - costes_fijos)
+```
+:::
+
 ¿Cómo cambia el resultado con el número de usuarios? Prueba otros valores de conversión y precio:
 
 ```{webr}
@@ -247,6 +284,19 @@ plot(u, ingresos_mensuales(u, conversion, precio), type = "l", lwd = 2, col = "#
 abline(h = costes_fijos, lty = 2, col = "firebrick")
 legend("topleft", c("Ingresos", "Costes fijos"), lty = c(1, 2), col = c("#000e78", "firebrick"), bty = "n")
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+u <- seq(0, 12000, by = 500)
+plot(u, ingresos_mensuales(u, conversion, precio), type = "l", lwd = 2, col = "#000e78",
+     xlab = "Usuarios de la versión gratuita", ylab = "Euros al mes",
+     main = "Ingresos frente a costes fijos")
+abline(h = costes_fijos, lty = 2, col = "firebrick")
+legend("topleft", c("Ingresos", "Costes fijos"), lty = c(1, 2), col = c("#000e78", "firebrick"), bty = "n")
+```
+:::
 
 ### Simulador del punto de equilibrio
 
@@ -280,6 +330,7 @@ legend("topleft", bty = "n", legend = c("Ingresos", "Costes fijos"),
 cat("Punto de equilibrio:", format(round(equilibrio), big.mark = ".", decimal.mark = ","), "usuarios gratuitos\n")
 cat("Cada usuario gratuito aporta", format(round(conv * precio_mes, 2), decimal.mark = ","), "€ al mes de media\n")
 ```
+
 
 ### Ejercicio 5.2 {.unnumbered}
 
@@ -375,6 +426,28 @@ obligaciones <- function(fuentes) {
 
 obligaciones(c("CC0 1.0", "CC BY 4.0"))
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+licencias <- data.frame(
+  licencia        = c("CC0 1.0", "CC BY 4.0", "CC BY-SA 4.0", "ODbL 1.0", "CC BY-NC 4.0"),
+  atribucion      = c(FALSE, TRUE, TRUE, TRUE, TRUE),
+  compartir_igual = c(FALSE, FALSE, TRUE, TRUE, FALSE),
+  uso_comercial   = c(TRUE, TRUE, TRUE, TRUE, FALSE)
+)
+
+obligaciones <- function(fuentes) {
+  l <- licencias[licencias$licencia %in% fuentes, ]
+  c(atribucion      = any(l$atribucion),
+    compartir_igual = any(l$compartir_igual),
+    uso_comercial   = all(l$uso_comercial))
+}
+
+obligaciones(c("CC0 1.0", "CC BY 4.0"))
+```
+:::
 
 `any()` es `TRUE` si al menos una fuente lo exige; `all()` es `TRUE` solo si todas lo permiten.
 
@@ -572,6 +645,24 @@ escenarios$usuarios_necesarios <- with(escenarios, punto_equilibrio(costes_mes, 
 escenarios
 ```
 
+::: {.salida-estatica}
+```{r}
+#| echo: false
+#| error: true
+source("datos/reutilizaR.R")
+fuentes <- c("CC BY 4.0", "ODbL 1.0")   # las licencias de tus fuentes
+obligaciones(fuentes)
+escenarios <- data.frame(
+  escenario  = c("pesimista", "base", "optimista"),
+  conversion = c(0.02, 0.04, 0.06),
+  precio     = c(9, 9, 12),
+  costes_mes = c(3000, 2700, 2700)
+)
+escenarios$usuarios_necesarios <- with(escenarios, punto_equilibrio(costes_mes, conversion, precio))
+escenarios
+```
+:::
+
 ## Autoevaluación
 
 Responde a todas las preguntas y pulsa **Mostrar respuestas**: verás en verde las acertadas, en rojo las falladas y tu recuento. Puedes corregir y volver a comprobar. No cuenta para la nota.
@@ -604,6 +695,12 @@ En tu ordenador tienes las funciones de este tema en el paquete [`reutilizaR`](9
 :::
 
 En grupo, idead un servicio que combine al menos dos conjuntos de datos abiertos. Describidlo con los seis componentes del marco 6-V, calculad su punto de equilibrio con la función `ingresos_mensuales()` y comprobad las obligaciones de licencia con `obligaciones()`. Presentadlo en 5 minutos.
+
+::: {.callout-note appearance="simple"}
+## Sin instalar nada
+- **GitHub Codespaces**: [abre el proyecto del libro](https://codespaces.new/pablosancheznunez/reutilizacion-datos) con R y RStudio ya preparados (necesitas una cuenta gratuita de GitHub). Los scripts de cada tema están en `plantillas/`.
+- **Posit Cloud**: crea un proyecto en [posit.cloud](https://posit.cloud), sube el script del tema (botón *Script R del capítulo*, arriba) y ejecútalo.
+:::
 
 ## Recursos complementarios
 

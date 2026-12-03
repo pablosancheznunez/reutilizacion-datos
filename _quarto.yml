@@ -3,6 +3,9 @@ project:
   output-dir: _book
   resources:
     - laboratorio.js
+    - arquero.min.js
+    - arquero-LICENSE.txt
+    - explorador-datos.js
     - fuentes
     - datos
     - webr
@@ -13,6 +16,9 @@ project:
     - sw.js
 
 book:
+  repo-url: https://github.com/pablosancheznunez/reutilizacion-datos
+  repo-branch: main
+  repo-actions: [edit, issue, source]
   title: "Reutilización de datos abiertos y documentos"
   subtitle: "Tutoriales interactivos en R (webR)"
   author:
@@ -52,6 +58,8 @@ book:
         - 06-caso-practico.qmd
   appendices:
     - 94-laboratorio-limpieza.qmd
+    - 95-explorador.qmd
+    - 96-errores-r.qmd
     - 90-chuleta-r.qmd
     - 91-guia-docente.qmd
     - 92-glosario.qmd
@@ -62,6 +70,7 @@ crossref:
   chapters: false
 
 filters:
+  - ficha.lua
   - webex
   - interactivos
   - glosario.lua
@@ -89,7 +98,9 @@ format:
     callout-appearance: simple
     include-in-header:
       - laboratorio.html
+      - activar-r.html
     include-after-body:
+      - interfaz.html
       - accesibilidad.html
       - progreso.html
 

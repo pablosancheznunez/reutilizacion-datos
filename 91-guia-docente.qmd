@@ -116,7 +116,7 @@ La carpeta `reutilizaR/` contiene un paquete de R con los datos y las funciones 
 
 ## Publicar y actualizar el libro
 
-El libro es un proyecto de [Quarto](https://quarto.org) con la extensión [quarto-live](https://r-wasm.github.io/quarto-live/), que ya va incluida en la carpeta `_extensions/`. Los capítulos usan `engine: markdown`, así que para renderizar no hace falta R instalado: el código se ejecuta en el navegador del estudiante.
+El libro es un proyecto de [Quarto](https://quarto.org) con la extensión [quarto-live](https://r-wasm.github.io/quarto-live/), que ya va incluida en la carpeta `_extensions/`. Para renderizar hace falta R (base y `jsonlite`): al publicar, R calcula el resultado de cada ejemplo, que el estudiante ve sin esperar. El motor de R del navegador (webR) solo se descarga si la persona pulsa **Activar R** o empieza a escribir en un bloque de código.
 
 ```bash
 quarto preview          # vista previa local
@@ -167,3 +167,7 @@ if (identical(.result, nrow(read.csv("datos/prestamos_bibliotecas_practica.csv")
 ````
 
 En el bloque `check`, `.result` es el valor de la última línea del código del estudiante y `.user_code` es el texto del código. La [documentación de quarto-live](https://r-wasm.github.io/quarto-live/exercises/grading.html) explica más opciones.
+
+## Editar y ampliar el libro
+
+Cada página tiene el enlace **Editar esta página** (columna derecha): abre el capítulo en GitHub, donde puedes cambiarlo y guardarlo. La web se actualiza sola en unos 30 minutos. La guía [Cómo editar y ampliar el libro](https://github.com/pablosancheznunez/reutilizacion-datos/blob/main/COMO-EDITAR.md) explica dónde está cada cosa y cómo crear actividades nuevas (ordenar, clasificar, zonas, escenarios, preguntas y ejercicios de código con huecos) copiando y adaptando ejemplos.

@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Tema 2. Proyectos relevantes de reutilización de datos abiertos {#sec-tema2}
 
 ::: {.callout-note appearance="default"}
@@ -125,6 +121,28 @@ casos <- data.frame(
 casos[, c("caso", "usuario", "efecto")]
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+casos <- data.frame(
+  caso = c("App de horarios de bibliotecas", "Mapa de wifi público", "Visor de presupuestos municipales",
+           "Recomendador de lecturas", "Estudio de brecha digital", "Alertas de calidad del aire",
+           "Buscador de ayudas públicas", "Reportaje sobre contratos", "Panel de préstamos regionales",
+           "Planificador de rutas accesibles", "Análisis de citas a datasets", "Catálogo enriquecido con Wikidata"),
+  usuario = c("Desarrolladores", "Empresas", "Ciudadanía", "Empresas", "Investigadores", "Desarrolladores",
+              "Empresas", "Periodistas", "Administraciones", "Ciudadanía", "Investigadores", "Administraciones"),
+  utilizacion = c("Servicio", "Servicio", "Visualización", "Servicio", "Análisis", "Servicio",
+                  "Servicio", "Fiscalización", "Visualización", "Servicio", "Análisis", "Servicio"),
+  efecto = c("Social", "Económico", "Buen gobierno", "Económico", "Social", "Social",
+             "Económico", "Buen gobierno", "Buen gobierno", "Social", "Social", "Social"),
+  ambito = c("Local", "Local", "Local", "Nacional", "Nacional", "Local",
+             "Nacional", "Nacional", "Autonómico", "Local", "Europeo", "Autonómico")
+)
+casos[, c("caso", "usuario", "efecto")]
+```
+:::
+
 ![Los doce casos ilustrativos por tipo de usuario y efecto. En esta muestra inventada, el valor económico procede solo de empresas, y el buen gobierno, de periodistas, administraciones y ciudadanía.](figuras/tema2_casos_usuario_efecto.svg){#fig-casos fig-alt="Barras horizontales apiladas. Empresas: 3 casos de efecto económico. Administraciones: 1 social y 1 de buen gobierno. Ciudadanía: 1 social y 1 de buen gobierno. Investigadores: 2 sociales. Desarrolladores: 2 sociales. Periodistas: 1 de buen gobierno."}
 
 La figura se ha hecho con estos mismos datos; en el paso siguiente aprenderás a obtener los recuentos con R.
@@ -139,12 +157,29 @@ table(casos$efecto)
 round(100 * prop.table(table(casos$efecto)), 1)
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+table(casos$efecto)
+round(100 * prop.table(table(casos$efecto)), 1)
+```
+:::
+
 Con dos variables, `table()` construye una tabla de contingencia:
 
 ```{webr}
 #| autorun: true
 table(casos$usuario, casos$efecto)
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+table(casos$usuario, casos$efecto)
+```
+:::
 
 Y `barplot()` la dibuja:
 
@@ -155,6 +190,16 @@ barplot(sort(table(casos$usuario), decreasing = TRUE),
         las = 2, col = "#000e78", ylab = "Casos", cex.names = 0.8,
         main = "Casos por tipo de usuario")
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+barplot(sort(table(casos$usuario), decreasing = TRUE),
+        las = 2, col = "#000e78", ylab = "Casos", cex.names = 0.8,
+        main = "Casos por tipo de usuario")
+```
+:::
 
 ### Ejercicio 2.1 {.unnumbered}
 
@@ -253,6 +298,18 @@ diferencia <- espana - media
 data.frame(dimensiones, espana, media, diferencia)
 ```
 
+::: {.salida-estatica}
+```{r}
+#| echo: false
+#| error: true
+dimensiones <- c("Políticas", "Impacto", "Portal", "Calidad")
+espana <- c(NA, NA, NA, NA)   # escribe aquí las puntuaciones de España (en %)
+media  <- c(NA, NA, NA, NA)   # y aquí las de la media de los 36 países
+diferencia <- espana - media
+data.frame(dimensiones, espana, media, diferencia)
+```
+:::
+
 ### Paso 3. Autoevaluación FAIR de un registro de datos (apartado 6)
 
 Una lista de comprobación muy simplificada para un conjunto de datos de investigación depositado en un repositorio:
@@ -277,6 +334,30 @@ registro_zenodo <- list(
 )
 evaluar_fair(registro_zenodo)
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+evaluar_fair <- function(registro) {
+  c(F = registro$identificador_persistente && registro$metadatos_descriptivos,
+    A = registro$acceso_por_protocolo_abierto,
+    I = registro$formato_abierto && registro$vocabulario_comun,
+    R = registro$licencia_declarada && registro$procedencia_documentada)
+}
+
+registro_zenodo <- list(
+  identificador_persistente = TRUE,   # DOI
+  metadatos_descriptivos = TRUE,
+  acceso_por_protocolo_abierto = TRUE, # HTTPS
+  formato_abierto = TRUE,              # CSV
+  vocabulario_comun = FALSE,           # columnas sin definir con un vocabulario
+  licencia_declarada = TRUE,           # CC BY 4.0
+  procedencia_documentada = TRUE       # README con método de obtención
+)
+evaluar_fair(registro_zenodo)
+```
+:::
 
 ### Ejercicio 2.4 {.unnumbered}
 
@@ -404,6 +485,27 @@ length(items)
 str(items[[1]][c("title", "publisher")], max.level = 2)
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+url_api <- "https://datos.gob.es/apidata/catalog/dataset/title/bibliotecas.json?_pageSize=50"
+respuesta <- tryCatch({
+  con <- url(url_api, encoding = "UTF-8")
+  texto <- paste(readLines(con, warn = FALSE), collapse = "\n")
+  close(con)
+  jsonlite::fromJSON(texto, simplifyVector = FALSE)
+}, error = function(e) NULL)
+if (is.null(respuesta)) {
+  message("Sin conexión con datos.gob.es: uso la copia del 24/11/2026.")
+  respuesta <- jsonlite::fromJSON("datos/datosgob_bibliotecas.json", simplifyVector = FALSE)
+}
+items <- respuesta$result$items
+length(items)
+str(items[[1]][c("title", "publisher")], max.level = 2)
+```
+:::
+
 Cada elemento describe un conjunto con el vocabulario **DCAT** que verás en el Tema 4: título (en varios idiomas), publicador y distribuciones, cada una con su formato. Para no repetir este trabajo en cada consulta, el paquete [`reutilizaR`](90-chuleta-r.qmd#sec-reutilizar) reúne unas funciones auxiliares. Aquí las cargamos con `source()`:
 
 ```{webr}
@@ -413,6 +515,17 @@ tabla <- tabla_datosgob(items)
 head(tabla[, c("titulo", "formatos")], 8)
 sort(table(unlist(lapply(items, formatos_de))), decreasing = TRUE)
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+source("datos/reutilizaR.R")
+tabla <- tabla_datosgob(items)
+head(tabla[, c("titulo", "formatos")], 8)
+sort(table(unlist(lapply(items, formatos_de))), decreasing = TRUE)
+```
+:::
 
 Los formatos no vienen escritos igual: unos publicadores usan el vocabulario de tipos de fichero de la UE (`.../file-type/CSV`) y otros, tipos MIME (`text/csv`). `formatos_de()` los unifica con `normalizar_formato()`. Es un problema de **interoperabilidad semántica** que retomarás en el Tema 4.
 
@@ -540,6 +653,7 @@ formatos <- sort(table(unlist(lapply(items, formatos_de))), decreasing = TRUE)
 barplot(formatos, las = 2, col = "#2a78d6", border = NA, ylab = "Conjuntos")
 ```
 
+
 ## Autoevaluación
 
 Responde a todas las preguntas y pulsa **Mostrar respuestas**: verás en verde las acertadas, en rojo las falladas y tu recuento. Puedes corregir y volver a comprobar. No cuenta para la nota.
@@ -572,6 +686,12 @@ En tu ordenador tienes las funciones de este tema en el paquete [`reutilizaR`](9
 :::
 
 Elige un caso español y uno internacional de las fuentes anteriores y descríbelos con las cuatro dimensiones. Añádelos como filas nuevas a `casos` con `rbind()` y repite las tablas.
+
+::: {.callout-note appearance="simple"}
+## Sin instalar nada
+- **GitHub Codespaces**: [abre el proyecto del libro](https://codespaces.new/pablosancheznunez/reutilizacion-datos) con R y RStudio ya preparados (necesitas una cuenta gratuita de GitHub). Los scripts de cada tema están en `plantillas/`.
+- **Posit Cloud**: crea un proyecto en [posit.cloud](https://posit.cloud), sube el script del tema (botón *Script R del capítulo*, arriba) y ejecútalo.
+:::
 
 ## Recursos complementarios
 

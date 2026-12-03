@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Laboratorio de limpieza de datos {#sec-lab-limpieza}
 
 Antes de reutilizar un conjunto de datos hay que **limpiarlo**: espacios sobrantes, mayúsculas inconsistentes, fechas en cinco formatos, números con separador de miles, valores imposibles y duplicados. Este laboratorio usa un CSV pequeño y deliberadamente sucio de préstamos en bibliotecas municipales (datos ficticios).
@@ -103,10 +99,28 @@ df <- read.csv("datos/bibliotecas_sucio.csv", colClasses = "character")
 df
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+df <- read.csv("datos/bibliotecas_sucio.csv", colClasses = "character")
+df
+```
+:::
+
 ```{webr}
 # Escribe aquí tu limpieza y termina con:
 str(df)
 ```
+
+::: {.salida-estatica}
+```{r}
+#| echo: false
+#| error: true
+# Escribe aquí tu limpieza y termina con:
+str(df)
+```
+:::
 
 ::: {.callout-tip appearance="simple" icon="false"}
 ## Para ir más allá

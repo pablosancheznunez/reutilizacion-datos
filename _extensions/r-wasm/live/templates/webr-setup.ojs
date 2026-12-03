@@ -44,9 +44,13 @@ webROjs = {
   const files = JSON.parse(b64Decode(filesContent));
 
   // Initialise webR and setup for R code evaluation
-  let webRPromise = (async (webR) => {
+  let webRPromise = (async (webROpciones) => {
+    statusText.textContent = `R se activará cuando lo pidas`;
+    if (window._libroEsperaR) await window._libroEsperaR;
+    const webR = new WebR(webROpciones);
     statusText.textContent = `Downloading webR`;
     await webR.init();
+    document.body.classList.add("r-activo");
 
     // Install provided list of packages
     // Ensure webR default repo is included
@@ -110,7 +114,7 @@ webROjs = {
       statusContainer.parentNode.remove();
     }
     return webR;
-  })(new WebR(data.options));
+  })(data.options);
 
   // Keep track of initial OJS block render
   const renderedOjs = {};

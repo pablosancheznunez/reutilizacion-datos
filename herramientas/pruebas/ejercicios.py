@@ -41,6 +41,7 @@ try:
         for qmd in paginas:
             html = qmd.replace(".qmd", ".html")
             pg = b.new_page(viewport={"width": 1300, "height": 900})
+            pg.add_init_script("try { localStorage.setItem(\"libro-activar-r\", \"1\") } catch (e) {}")
             externas = []
             pg.route(re.compile(r"https?://(?!localhost).*"), lambda r: (externas.append(r.request.url), r.abort()) if "r-wasm.org" in r.request.url else r.continue_())
             errores = []

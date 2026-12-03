@@ -1,0 +1,106 @@
+# Errores frecuentes de R y cómo resolverlos {#sec-errores-r}
+
+Los mensajes de error de R parecen crípticos, pero casi siempre dicen lo mismo con pocas palabras. Esta guía recoge los que más aparecen al trabajar con datos abiertos, qué significan y cómo se arreglan. Busca la primera palabra del mensaje (con <kbd>Ctrl</kbd>+<kbd>F</kbd>).
+
+::: {.callout-tip}
+## Tres hábitos que evitan la mitad de los errores
+1. **Lee el mensaje entero** y fíjate en el nombre del objeto o la función que menciona.
+2. **Ejecuta el código de arriba abajo.** Muchos errores vienen de usar un objeto que se creó en una línea que no ejecutaste.
+3. **Mira los datos antes de transformarlos**: `str(datos)`, `head(datos)` y `summary(datos)`.
+:::
+
+## Objetos y funciones que no existen
+
+### `Error: object 'x' not found` {.unnumbered}
+
+R no conoce ese objeto. Causas: no has ejecutado la línea que lo crea, lo has escrito con otra mayúscula (`Datos` no es `datos`) o la columna no existe con ese nombre.
+
+```r
+datos <- read.csv("datos/prestamos_bibliotecas_practica.csv")
+Datos$prestamos   # Error: object 'Datos' not found
+datos$prestamos   # correcto
+```
+
+### `Error in ...: could not find function "x"` {.unnumbered}
+
+La función no existe o pertenece a un paquete que no has cargado. Comprueba la ortografía y añade `library(paquete)` o usa `paquete::funcion()`.
+
+```r
+fromJSON("datos/datosgob_bibliotecas.json")            # Error: could not find function
+jsonlite::fromJSON("datos/datosgob_bibliotecas.json")  # correcto
+```
+
+### `there is no package called 'x'` {.unnumbered}
+
+El paquete no está instalado. Instálalo una vez con `install.packages("x")` y cárgalo en cada sesión con `library(x)`.
+
+## Leer ficheros
+
+### `cannot open file '…': No such file or directory` {.unnumbered}
+
+R busca el fichero en el **directorio de trabajo**. Comprueba dónde está con `getwd()` y usa rutas relativas al proyecto (`"datos/fichero.csv"`). En RStudio, trabaja siempre dentro de un **proyecto** (`.Rproj`).
+
+### Tildes raras: `Biblioteca P\xfablica` o `Biblioteca P�blica` {.unnumbered}
+
+La codificación del fichero no coincide con la que usa R. Los portales antiguos publican en Latin-1 (ISO-8859-1):
+
+```r
+read.csv("datos/bibliotecas_madrid_2026-11-24.csv", sep = ";", fileEncoding = "latin1")
+```
+
+### Todo en una sola columna {.unnumbered}
+
+El separador no es la coma. En España es frecuente el punto y coma (y la coma decimal): usa `read.csv2()` o `read.csv(…, sep = ";", dec = ",")`.
+
+## Tipos de datos
+
+### `Warning: NAs introduced by coercion` {.unnumbered}
+
+Has convertido a número un texto que no lo es: `as.numeric("1.234,5")` da `NA`. Limpia antes el texto:
+
+```r
+x <- c("1.234,5", "980", "n/d")
+as.numeric(gsub(",", ".", gsub(".", "", x, fixed = TRUE), fixed = TRUE))
+#> 1234.5  980.0    NA
+```
+
+### `non-numeric argument to binary operator` {.unnumbered}
+
+Estás sumando o restando algo que es texto. Mira el tipo con `class(datos$columna)` y conviértelo con `as.numeric()`.
+
+### Las fechas no se ordenan bien {.unnumbered}
+
+Si una columna mezcla `2025-01-01` y `01/02/2025`, R la trata como texto. Convierte cada formato por separado:
+
+```r
+f <- c("2025-01-01", "01/02/2025")
+fecha <- as.Date(f, format = "%Y-%m-%d")
+fecha[is.na(fecha)] <- as.Date(f[is.na(fecha)], format = "%d/%m/%Y")
+```
+
+## Resultados extraños
+
+### La media o la suma salen `NA` {.unnumbered}
+
+Hay valores vacíos. Añade `na.rm = TRUE`: `mean(datos$usuarios_activos, na.rm = TRUE)`. Y anota cuántos faltan: `sum(is.na(datos$usuarios_activos))`.
+
+### Un grupo aparece dos veces («Getafe» y «getafe») {.unnumbered}
+
+Es un problema de consistencia, no de R. Normaliza antes de agrupar:
+
+```r
+datos$municipio <- tools::toTitleCase(tolower(trimws(datos$municipio)))
+```
+
+### `arguments imply differing number of rows` {.unnumbered}
+
+Intentas juntar en un `data.frame` vectores de distinta longitud. Comprueba `length()` de cada uno o usa `merge()` si quieres cruzar dos tablas por una clave.
+
+## Pedir ayuda bien
+
+Si no lo resuelves, pide ayuda con un **ejemplo reproducible**: el código mínimo que produce el error, el mensaje exacto y una muestra de los datos (`dput(head(datos))`). Muchas veces, al prepararlo, encuentras tú mismo la causa.
+
+::: {.callout-note}
+## Practica sin instalar nada
+Puedes probar todos estos ejemplos en los bloques de código del libro (botón **Activar R**) o en el [explorador de datos](95-explorador.qmd), que muestra el código de R de cada paso.
+:::

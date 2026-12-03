@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Caso práctico: las bibliotecas públicas municipales de Madrid {#sec-caso}
 
 *Recorrido completo por los seis temas con un conjunto de datos real*
@@ -50,6 +46,17 @@ dim(mal)
 names(mal)[1:3]
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+f <- "datos/bibliotecas_madrid_2026-11-24.csv"
+mal <- read.csv(f)
+dim(mal)
+names(mal)[1:3]
+```
+:::
+
 R ha leído una sola columna: el separador no es la coma, sino el punto y coma, algo habitual en los portales españoles porque la coma es el separador decimal. Además, el fichero no está en UTF-8, sino en **Latin-1 (ISO-8859-1)**: sin indicarlo, las tildes se estropean.
 
 ```{webr}
@@ -58,6 +65,16 @@ bib <- read.csv(f, sep = ";", fileEncoding = "latin1")
 dim(bib)
 head(bib$NOMBRE, 4)
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+bib <- read.csv(f, sep = ";", fileEncoding = "latin1")
+dim(bib)
+head(bib$NOMBRE, 4)
+```
+:::
 
 ### Ejercicio C.1 {.unnumbered}
 
@@ -167,6 +184,16 @@ ausentes <- sapply(bib, function(col) sum(vacia(col)))
 sort(ausentes[ausentes > 0], decreasing = TRUE)
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+vacia <- function(x) is.na(x) | trimws(as.character(x)) == ""
+ausentes <- sapply(bib, function(col) sum(vacia(col)))
+sort(ausentes[ausentes > 0], decreasing = TRUE)
+```
+:::
+
 Tres columnas (`PLANTA`, `PUERTA`, `ESCALERAS`) están **completamente vacías**: forman parte de un modelo de datos genérico de equipamientos que, para las bibliotecas, no se rellena.
 
 ### Ejercicio C.2 {.unnumbered}
@@ -219,6 +246,14 @@ if (isTRUE(all.equal(as.numeric(.result), esp))) {
 table(bib$ACCESIBILIDAD)
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+table(bib$ACCESIBILIDAD)
+```
+:::
+
 La columna `ACCESIBILIDAD` contiene códigos («1,6», «1,5,6»…) cuyo significado no está en el propio fichero, sino en un documento PDF del portal («Equipamientos. Contenido y estructura del fichero»). Es un problema de **comprensibilidad**: los datos son abiertos, pero no se entienden sin documentación externa. Un diccionario de datos legible por máquina (por ejemplo, con CSV on the Web o Frictionless) lo resolvería.
 
 ### Bibliotecas por distrito
@@ -232,6 +267,18 @@ barplot(rev(por_distrito), horiz = TRUE, las = 1, col = "#2a78d6", border = NA,
         cex.names = 0.7, xlab = "Bibliotecas públicas municipales")
 par(op)
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+por_distrito <- sort(table(bib$DISTRITO), decreasing = TRUE)
+op <- par(mar = c(4, 11, 1, 1))
+barplot(rev(por_distrito), horiz = TRUE, las = 1, col = "#2a78d6", border = NA,
+        cex.names = 0.7, xlab = "Bibliotecas públicas municipales")
+par(op)
+```
+:::
 
 ### Ejercicio C.5 {.unnumbered}
 
@@ -286,6 +333,22 @@ meta <- list(
 cat(jsonlite::toJSON(meta, auto_unbox = TRUE, pretty = TRUE))
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+meta <- list(
+  "@type" = "dcat:Dataset",
+  "dct:title" = "Bibliotecas públicas municipales de Madrid (versión depurada)",
+  "dct:source" = "https://datos.madrid.es/dataset/201747-0-bibliobuses-bibliotecas",
+  "dct:license" = "https://creativecommons.org/licenses/by/4.0/",
+  "dct:modified" = "2026-11-24",
+  "dct:description" = "Selección de columnas, conversión a UTF-8 y eliminación de columnas vacías."
+)
+cat(jsonlite::toJSON(meta, auto_unbox = TRUE, pretty = TRUE))
+```
+:::
+
 ## Tema 4. De CSV a datos enlazados
 
 Cada biblioteca tiene coordenadas. Con schema.org podemos describirla como `Library` con su ubicación geográfica:
@@ -305,6 +368,24 @@ a_jsonld <- function(b) {
 cat(jsonlite::toJSON(a_jsonld(bib[1, ]), auto_unbox = TRUE, pretty = TRUE, digits = NA))
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+a_jsonld <- function(b) {
+  list("@context" = "https://schema.org/", "@type" = "Library",
+       "name" = b$NOMBRE,
+       "url" = b$CONTENT.URL,
+       "address" = list("@type" = "PostalAddress",
+                        "streetAddress" = paste(b$CLASE.VIAL, b$NOMBRE.VIA, b$NUM),
+                        "postalCode" = as.character(b$CODIGO.POSTAL),
+                        "addressLocality" = "Madrid"),
+       "geo" = list("@type" = "GeoCoordinates", "latitude" = b$LATITUD, "longitude" = b$LONGITUD))
+}
+cat(jsonlite::toJSON(a_jsonld(bib[1, ]), auto_unbox = TRUE, pretty = TRUE, digits = NA))
+```
+:::
+
 Fíjate en que R ha cambiado los guiones de los nombres de columna por puntos (`CONTENT-URL` → `CONTENT.URL`): otro detalle que conviene conocer al reutilizar.
 
 Las coordenadas permiten incluso un «mapa» sin cartografía de fondo:
@@ -316,6 +397,15 @@ plot(bib$LONGITUD, bib$LATITUD, pch = 19, col = "#2a78d6", asp = 1 / cos(40.4 * 
      xlab = "Longitud", ylab = "Latitud", main = "Bibliotecas públicas municipales de Madrid")
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+plot(bib$LONGITUD, bib$LATITUD, pch = 19, col = "#2a78d6", asp = 1 / cos(40.4 * pi / 180),
+     xlab = "Longitud", ylab = "Latitud", main = "Bibliotecas públicas municipales de Madrid")
+```
+:::
+
 ## Tema 5. Un servicio de valor añadido
 
 Idea: un buscador que diga qué bibliotecas abren los sábados. La columna `HORARIO` es **texto libre**, así que lo más sencillo es buscar la palabra «sábado»:
@@ -326,6 +416,16 @@ menciona_sabado <- grepl("s[áa]bado", bib$HORARIO, ignore.case = TRUE)
 sum(menciona_sabado)
 cat(bib$HORARIO[1])
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+menciona_sabado <- grepl("s[áa]bado", bib$HORARIO, ignore.case = TRUE)
+sum(menciona_sabado)
+cat(bib$HORARIO[1])
+```
+:::
 
 Pero mencionar el sábado no significa abrir el sábado: el texto también recoge **días de cierre** («Días de cierre: sábados: …») y periodos de verano. Un servicio fiable necesitaría que el portal publicara los horarios estructurados (por ejemplo, con la propiedad `openingHoursSpecification` de schema.org). Este es el tipo de mejora que un infomediario puede proponer al publicador, o asumir como trabajo propio de valor añadido.
 

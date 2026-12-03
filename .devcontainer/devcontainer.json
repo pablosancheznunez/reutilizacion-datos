@@ -1,0 +1,13 @@
+{
+  "name": "Reutilización de datos · R",
+  "image": "ghcr.io/rocker-org/devcontainer/r-ver:4",
+  "features": {
+    "ghcr.io/rocker-org/devcontainer-features/rstudio-server:0": {}
+  },
+  "postCreateCommand": "R -q -e 'install.packages(c(\"jsonlite\", \"remotes\"))'",
+  "forwardPorts": [8787],
+  "portsAttributes": { "8787": { "label": "RStudio", "onAutoForward": "openBrowser" } },
+  "customizations": {
+    "vscode": { "extensions": ["REditorSupport.r", "quarto.quarto"] }
+  }
+}

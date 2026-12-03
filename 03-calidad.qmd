@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Tema 3. Gestión documental y *open data* {#sec-tema3}
 
 ::: {.callout-note appearance="default"}
@@ -144,6 +140,16 @@ dim(bruto)
 head(bruto, 8)
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+bruto <- read.csv("datos/prestamos_bibliotecas_practica.csv", colClasses = "character")
+dim(bruto)
+head(bruto, 8)
+```
+:::
+
 ### Paso 2. Valores ausentes y completitud
 
 Los ausentes aparecen de dos formas: celdas vacías y el texto `"n/d"`. Una matriz lógica marca cuáles lo son:
@@ -154,6 +160,16 @@ ausente <- bruto == "" | bruto == "n/d"
 colSums(ausente)          # ausentes por columna
 sum(ausente)              # total de celdas ausentes
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+ausente <- bruto == "" | bruto == "n/d"
+colSums(ausente)          # ausentes por columna
+sum(ausente)              # total de celdas ausentes
+```
+:::
 
 Las dos métricas de completitud de Vetrò et al. son:
 
@@ -257,6 +273,14 @@ if (isTRUE(all.equal(as.numeric(.result), esperado))) {
 duplicated(bruto)
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+duplicated(bruto)
+```
+:::
+
 ### Ejercicio 3.3 {.unnumbered}
 
 ¿Cuántas filas duplicadas hay? Después, crea `sin_dup` sin ellas y comprueba cuántas filas quedan.
@@ -308,6 +332,15 @@ sin_dup <- bruto[!duplicated(bruto), ]
 table(sin_dup$municipio)
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+sin_dup <- bruto[!duplicated(bruto), ]
+table(sin_dup$municipio)
+```
+:::
+
 El mismo municipio aparece escrito de varias formas. Construimos una **clave** como hace el método *fingerprint* de OpenRefine: quitar espacios sobrantes, pasar a minúsculas y eliminar tildes.
 
 ```{webr}
@@ -320,6 +353,19 @@ clave <- function(x) {
 table(clave(sin_dup$municipio))
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+clave <- function(x) {
+  x <- trimws(x)
+  x <- tolower(x)
+  chartr("áéíóúüñ", "aeiouun", x)
+}
+table(clave(sin_dup$municipio))
+```
+:::
+
 Después asignamos a cada clave su forma correcta con un vector con nombres (una tabla de equivalencias):
 
 ```{webr}
@@ -329,6 +375,17 @@ forma_correcta <- c(getafe = "Getafe", leganes = "Leganés", alcorcon = "Alcorc�
 sin_dup$municipio <- unname(forma_correcta[clave(sin_dup$municipio)])
 table(sin_dup$municipio)
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+forma_correcta <- c(getafe = "Getafe", leganes = "Leganés", alcorcon = "Alcorcón",
+                    mostoles = "Móstoles", fuenlabrada = "Fuenlabrada")
+sin_dup$municipio <- unname(forma_correcta[clave(sin_dup$municipio)])
+table(sin_dup$municipio)
+```
+:::
 
 ### Ejercicio 3.4 {.unnumbered}
 
@@ -380,6 +437,14 @@ if (isTRUE(all.equal(as.numeric(.result), as.numeric(esp)))) {
 table(grepl("/", sin_dup$fecha))   # TRUE = formato dd/mm/aaaa
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+table(grepl("/", sin_dup$fecha))   # TRUE = formato dd/mm/aaaa
+```
+:::
+
 Convertimos cada formato con su patrón y combinamos el resultado:
 
 ```{webr}
@@ -391,6 +456,19 @@ sin_dup$fecha <- fecha
 sum(is.na(sin_dup$fecha))   # ninguna fecha sin convertir
 range(sin_dup$fecha)
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+es_dmy <- grepl("/", sin_dup$fecha)
+fecha <- as.Date(sin_dup$fecha, format = "%Y-%m-%d")
+fecha[es_dmy] <- as.Date(sin_dup$fecha[es_dmy], format = "%d/%m/%Y")
+sin_dup$fecha <- fecha
+sum(is.na(sin_dup$fecha))   # ninguna fecha sin convertir
+range(sin_dup$fecha)
+```
+:::
 
 ### Paso 6. Valores numéricos
 
@@ -405,6 +483,18 @@ summary(sin_dup$prestamos)
 subset(sin_dup, prestamos < 0)
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+num <- function(x) as.numeric(ifelse(x %in% c("", "n/d"), NA, x))
+sin_dup$prestamos <- num(sin_dup$prestamos)
+sin_dup$usuarios_activos <- num(sin_dup$usuarios_activos)
+summary(sin_dup$prestamos)
+subset(sin_dup, prestamos < 0)
+```
+:::
+
 Un número de préstamos negativo es imposible: es un error de **exactitud**. Sin acceso a la fuente no podemos saber el valor correcto (¿un signo menos erróneo?), así que lo marcamos como ausente y lo documentamos.
 
 ```{webr}
@@ -413,6 +503,16 @@ sin_dup$prestamos[which(sin_dup$prestamos < 0)] <- NA
 limpio <- sin_dup
 str(limpio)
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+sin_dup$prestamos[which(sin_dup$prestamos < 0)] <- NA
+limpio <- sin_dup
+str(limpio)
+```
+:::
 
 ### Ejercicio 3.5 {.unnumbered}
 
@@ -561,6 +661,7 @@ if (length(sel) == 0) {
 }
 ```
 
+
 Activa la **media por biblioteca**: Getafe deja de destacar, porque tiene dos bibliotecas en la muestra. Elegir bien el indicador es parte de la calidad de un servicio de datos.
 
 ### Paso 7. Publicar el resultado con metadatos (apartados 3 y 5)
@@ -588,6 +689,31 @@ metadatos <- list(
 )
 cat(jsonlite::toJSON(metadatos, auto_unbox = TRUE, pretty = TRUE))
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+write.csv(limpio, "prestamos_limpio.csv", row.names = FALSE)
+
+metadatos <- list(
+  "@type" = "dcat:Dataset",
+  "dct:title" = "Préstamos mensuales de bibliotecas municipales (enero-junio 2025)",
+  "dct:description" = "Datos sintéticos para docencia. Versión depurada: municipios normalizados, fechas ISO 8601, duplicados eliminados.",
+  "dct:license" = "https://creativecommons.org/licenses/by/4.0/",
+  "dct:accrualPeriodicity" = "http://publications.europa.eu/resource/authority/frequency/MONTHLY",
+  "dct:temporal" = list(startDate = "2025-01-01", endDate = "2025-06-30"),
+  "dct:spatial" = "Comunidad de Madrid",
+  "dcat:distribution" = list(
+    "@type" = "dcat:Distribution",
+    "dcat:downloadURL" = "https://ejemplo.org/datos/prestamos_limpio.csv",
+    "dcat:mediaType" = "text/csv",
+    "dct:format" = "CSV"
+  )
+)
+cat(jsonlite::toJSON(metadatos, auto_unbox = TRUE, pretty = TRUE))
+```
+:::
 
 ### Ejercicio 3.7 {.unnumbered}
 
@@ -641,6 +767,16 @@ sumas <- tools::md5sum(c("datos/prestamos_bibliotecas_practica.csv", "prestamos_
 sumas
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+write.csv(limpio, "prestamos_limpio.csv", row.names = FALSE)
+sumas <- tools::md5sum(c("datos/prestamos_bibliotecas_practica.csv", "prestamos_limpio.csv"))
+sumas
+```
+:::
+
 Un registro de versiones mínimo combina la fecha, la descripción del cambio y la suma de control:
 
 ```{webr}
@@ -654,6 +790,21 @@ versiones <- data.frame(
 )
 versiones
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+versiones <- data.frame(
+  version = c("1.0", "1.1"),
+  fecha = as.Date(c("2025-07-01", Sys.Date())),
+  cambio = c("Publicación inicial (fichero original)",
+             "Depuración: duplicados, municipios, fechas y valores negativos"),
+  md5 = unname(sumas)
+)
+versiones
+```
+:::
 
 ### Ejercicio 3.8 {.unnumbered}
 
@@ -851,6 +1002,21 @@ informe_calidad(datos)
 # informe_calidad(datos)
 ```
 
+::: {.salida-estatica}
+```{r}
+#| echo: false
+#| error: true
+source("datos/reutilizaR.R")
+datos <- leer_csv_abierto("datos/prestamos_bibliotecas_practica.csv", colClasses = "character")
+attr(datos, "lectura")
+informe_calidad(datos)
+# 1. Duplicados:        datos <- datos[!duplicated(datos), ]
+# 2. Variantes de texto: table(clave_agrupacion(datos$municipio))
+# 3. Fechas y números:  ...
+# informe_calidad(datos)
+```
+:::
+
 ## Autoevaluación
 
 Responde a todas las preguntas y pulsa **Mostrar respuestas**: verás en verde las acertadas, en rojo las falladas y tu recuento. Puedes corregir y volver a comprobar. No cuenta para la nota.
@@ -892,6 +1058,12 @@ Responde a todas las preguntas y pulsa **Mostrar respuestas**: verás en verde l
 
 ::: {.callout-tip appearance="simple"}
 En tu ordenador tienes las funciones de este tema en el paquete [`reutilizaR`](90-chuleta-r.qmd#sec-reutilizar): `informe_calidad()`, `completitud()` y `clave_agrupacion()`.
+:::
+
+::: {.callout-note appearance="simple"}
+## Sin instalar nada
+- **GitHub Codespaces**: [abre el proyecto del libro](https://codespaces.new/pablosancheznunez/reutilizacion-datos) con R y RStudio ya preparados (necesitas una cuenta gratuita de GitHub). Los scripts de cada tema están en `plantillas/`.
+- **Posit Cloud**: crea un proyecto en [posit.cloud](https://posit.cloud), sube el script del tema (botón *Script R del capítulo*, arriba) y ejecútalo.
 :::
 
 ## Recursos complementarios

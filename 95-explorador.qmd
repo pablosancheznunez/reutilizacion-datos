@@ -1,0 +1,55 @@
+# Explorador de datos sin programar {#sec-explorador}
+
+Antes de escribir código conviene **mirar los datos**: cuántas filas hay, qué valores toma cada columna y si aparecen problemas evidentes. Este explorador te deja filtrar, agrupar y resumir un CSV con menús, sin programar y sin cargar R. Debajo de cada resultado verás el **código de R equivalente**, para que puedas pasarlo a un script cuando lo necesites.
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+```{=html}
+<style>
+.ex-fila{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;margin:.35rem 0;font-size:.92rem}
+.ex-fila label{display:flex;gap:.35rem;align-items:center}
+.ex-fila select{max-width:24rem}
+.ex-pasos{border:1px solid var(--bs-border-color);border-radius:.4rem;padding:.4rem .8rem .6rem;margin:.6rem 0}
+.ex-pasos legend{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;float:none;width:auto;padding:0 .3rem;margin:0}
+.ex-num{display:inline-flex;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--bs-primary);color:#fff;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+.ex-chk{font-size:.88rem}
+.ex-estado,.ex-nota{font-size:.85rem;color:var(--bs-secondary-color)}
+.ex-resultado{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1rem;align-items:start}
+@media (max-width: 900px){.ex-resultado{grid-template-columns:1fr}}
+.ex-grafico svg{width:100%;height:auto}
+.ex-tabla{max-height:24rem;overflow:auto;font-size:.88rem}
+.ex-r summary{cursor:pointer;font-weight:600}
+.ex-pista{font-size:.92rem;margin-top:.6rem}
+.ex-pista:not(:empty){border-left:4px solid #c98a00;padding:.4rem .7rem;background:rgba(201,138,0,.08)}
+</style>
+<div id="explorador-datos"></div>
+<script src="arquero.min.js"></script>
+<script src="explorador-datos.js"></script>
+```
+:::
+
+## Exploraciones guiadas
+
+### 1. ¿Cuántos préstamos hay en cada municipio? {.unnumbered}
+
+Con los datos de préstamos, agrupa por `municipio` y suma `prestamos`. ¿Cuántos municipios aparecen? ¿Son de verdad distintos? Marca **unificar mayúsculas y espacios** y explica qué ha cambiado. Es el problema de **consistencia** del [Tema 3](03-calidad.qmd).
+
+### 2. ¿Qué filas tienen datos vacíos? {.unnumbered}
+
+Filtra `usuarios_activos` → **está vacío**. ¿Cuántas filas salen? Ahora calcula la media de `usuarios_activos` por municipio: el explorador te avisa de que los vacíos no cuentan. ¿Cambiaría tu conclusión si fueran ceros?
+
+### 3. Bibliotecas por distrito en Madrid {.unnumbered}
+
+Cambia a los datos de **bibliotecas de Madrid**. El fichero está en Latin-1 y separado por punto y coma (mira la línea `read.csv()` del código de R). Agrupa por `DISTRITO` y cuenta filas: ¿qué distrito tiene más bibliotecas municipales? ¿Qué otra fuente necesitarías para saber si eso significa que está mejor servido (pista: población)?
+
+### 4. Tus propios datos {.unnumbered}
+
+Elige **Un CSV de mi ordenador…** y carga un conjunto que hayas descargado de [datos.gob.es](https://datos.gob.es). El fichero no sale de tu navegador. Anota tres problemas de calidad que encuentres solo con agrupar y contar.
+
+::: {.callout-tip}
+## Del explorador al script
+Despliega **El mismo análisis en R** y copia el código en el script del tema. El explorador usa la biblioteca [Arquero](https://idl.uw.edu/arquero/) (licencia BSD-3), que va incluida en el libro.
+:::

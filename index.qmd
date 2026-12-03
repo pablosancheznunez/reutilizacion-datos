@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Presentación {#sec-presentacion .unnumbered}
 
 Este libro acompaña a la asignatura **Reutilización de datos abiertos y documentos** (código 17300) del Máster Universitario en Bibliotecas, Archivos y Continuidad Digital *Online* de la Universidad Carlos III de Madrid: optativa de 3 ECTS, primer curso, segundo cuatrimestre.
@@ -85,6 +81,15 @@ Prueba ahora: cambia el número y pulsa **Run Code**.
 anio <- 2026
 paste("Bienvenida al curso", anio)
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+anio <- 2026
+paste("Bienvenida al curso", anio)
+```
+:::
 
 ::: {.callout-tip}
 ## Si algo no funciona

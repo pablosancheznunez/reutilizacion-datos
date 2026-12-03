@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Tema 0. Introducción a los datos abiertos y la reutilización de la información {#sec-tema0}
 
 *Nivelación*
@@ -210,6 +206,17 @@ names(prestamos_df)      # nombres de las columnas
 head(prestamos_df, 3)
 ```
 
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+prestamos_df <- read.csv("datos/prestamos_bibliotecas_practica.csv")
+dim(prestamos_df)        # filas y columnas
+names(prestamos_df)      # nombres de las columnas
+head(prestamos_df, 3)
+```
+:::
+
 ### Paso 2. Comprobar la licencia
 
 Supongamos que el portal municipal que publica el CSV declara la licencia **CC BY 4.0**. Guardamos en un vector las licencias conformes con la Open Definition y comprobamos:
@@ -220,6 +227,16 @@ licencias_abiertas <- c("CC0 1.0", "CC BY 4.0", "CC BY-SA 4.0", "ODbL 1.0", "ODC
 licencia_csv <- "CC BY 4.0"
 licencia_csv %in% licencias_abiertas
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+licencias_abiertas <- c("CC0 1.0", "CC BY 4.0", "CC BY-SA 4.0", "ODbL 1.0", "ODC-BY 1.0", "PDDL 1.0")
+licencia_csv <- "CC BY 4.0"
+licencia_csv %in% licencias_abiertas
+```
+:::
 
 ### Paso 3. Calcular las estrellas
 
@@ -237,6 +254,22 @@ estrellas <- function(licencia_abierta, estructurado, no_propietario, usa_uri, e
 # Un Excel con licencia abierta:
 estrellas(TRUE, TRUE, FALSE, FALSE, FALSE)
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+estrellas <- function(licencia_abierta, estructurado, no_propietario, usa_uri, enlazado) {
+  criterios <- c(licencia_abierta, estructurado, no_propietario, usa_uri, enlazado)
+  if (!criterios[1]) return(0)
+  # cuenta los TRUE consecutivos desde el principio
+  sum(cumprod(criterios))
+}
+
+# Un Excel con licencia abierta:
+estrellas(TRUE, TRUE, FALSE, FALSE, FALSE)
+```
+:::
 
 ### Ejercicio 0.1 {.unnumbered}
 
@@ -301,6 +334,21 @@ catalogo <- data.frame(
 )
 catalogo
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+catalogo <- data.frame(
+  conjunto = c("Préstamos mensuales", "Horarios", "Memoria anual", "Catálogo de fondos",
+               "Visitas por sede", "Encuestas de satisfacción", "Agenda cultural", "Sedes"),
+  formato  = c("CSV", "XLSX", "PDF", "RDF", "CSV", "XLSX", "JSON", "RDF"),
+  licencia = c("CC BY 4.0", "CC BY-NC 4.0", "CC BY 4.0", "CC0 1.0",
+               "Sin licencia", "CC BY-ND 4.0", "CC BY 4.0", "ODbL 1.0")
+)
+catalogo
+```
+:::
 
 ### Ejercicio 0.2 {.unnumbered}
 
@@ -405,6 +453,19 @@ formatos <- data.frame(
 )
 formatos
 ```
+
+::: {.salida-estatica .salida-auto}
+```{r}
+#| echo: false
+#| error: true
+formatos <- data.frame(
+  formato = c("CSV", "JSON", "XML", "RDF", "ODS", "XLSX", "XLS", "PDF", "DOCX"),
+  abierto = c(TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, TRUE, NA),
+  legible_maquina = c(TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE)
+)
+formatos
+```
+:::
 
 ### Ejercicio 0.4 {.unnumbered}
 
@@ -583,6 +644,27 @@ auditoria <- data.frame(
 #                               auditoria$no_propietario, auditoria$usa_uri, auditoria$enlazado)
 # auditoria[, c("conjunto", "estrellas")]
 ```
+
+::: {.salida-estatica}
+```{r}
+#| echo: false
+#| error: true
+source("datos/reutilizaR.R")
+auditoria <- data.frame(
+  conjunto         = c("", "", ""),
+  url              = c("", "", ""),
+  licencia_abierta = c(NA, NA, NA),
+  estructurado     = c(NA, NA, NA),
+  no_propietario   = c(NA, NA, NA),
+  usa_uri          = c(NA, NA, NA),
+  enlazado         = c(NA, NA, NA)
+)
+# Cuando completes la tabla con TRUE y FALSE, quita los # de las líneas siguientes:
+# auditoria$estrellas <- mapply(estrellas, auditoria$licencia_abierta, auditoria$estructurado,
+#                               auditoria$no_propietario, auditoria$usa_uri, auditoria$enlazado)
+# auditoria[, c("conjunto", "estrellas")]
+```
+:::
 
 ## Autoevaluación
 
